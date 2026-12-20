@@ -41,6 +41,11 @@
       hs_color: 'Tikai krāsa', hs_icon: 'Ikona', hs_badge: 'Aplis', hs_ribbon: 'Lente',
       dayOff: 'brīvdiena', memorial: 'atceres diena', confirmDel: 'Dzēst šo datumu?',
       none: 'Bez foto', resetAll: 'Atiestatīt projektu',
+      photosHint: 'Foto tiek pievienoti aktīvajai lapai.',
+      photosHow: '<li><b>Klikšķis</b> uz foto – izvēlēties</li><li><b>Vilkt foto</b> – pārvietot attēlu rāmī</li><li><b>Ritenītis</b> vai 🔍 – mainīt izmēru</li><li><b>Stūri un malas</b> – mainīt rāmja izmēru (apgriezt)</li><li><b>✥</b> – pārvietot rāmi</li><li><b>↻ / ⟲ ⟳</b> – pagriezt</li><li><b>⇕</b> starp foto un kalendāru – laukumu izmērs</li>',
+      layoutAll: 'Izkārtojumu un foto augstumu – visiem mēnešiem',
+      fill: 'Aizpildīt', fit: 'Ietilpināt', center: 'Centrēt', replace: 'Nomainīt', removePhoto: 'Noņemt foto',
+      addFrame: '+ Rāmis', delFrame: 'Dzēst rāmi', rotL: 'Pagriezt pa kreisi', rotR: 'Pagriezt pa labi',
     },
     ru: {
       designer: 'конструктор', previewAll: 'Все страницы', saveFile: 'Сохранить файл', openFile: 'Открыть файл', print: 'Печать / PDF',
@@ -62,6 +67,11 @@
       hs_color: 'Только цвет', hs_icon: 'Иконка', hs_badge: 'Кружок', hs_ribbon: 'Лента',
       dayOff: 'выходной', memorial: 'памятный день', confirmDel: 'Удалить эту дату?',
       none: 'Без фото', resetAll: 'Сбросить проект',
+      photosHint: 'Фото добавляются на активную страницу.',
+      photosHow: '<li><b>Клик</b> по фото — выбрать</li><li><b>Тянуть фото</b> — двигать снимок в рамке</li><li><b>Колесо</b> или 🔍 — размер снимка</li><li><b>Углы и края</b> — размер рамки (обрезка)</li><li><b>✥</b> — передвинуть рамку</li><li><b>↻ / ⟲ ⟳</b> — повернуть</li><li><b>⇕</b> между фото и календарём — размер областей</li>',
+      layoutAll: 'Макет и высоту фото — для всех месяцев',
+      fill: 'Заполнить', fit: 'Вписать', center: 'По центру', replace: 'Заменить', removePhoto: 'Убрать фото',
+      addFrame: '+ Рамка', delFrame: 'Удалить рамку', rotL: 'Повернуть влево', rotR: 'Повернуть вправо',
     },
   };
 

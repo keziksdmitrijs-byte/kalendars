@@ -38,7 +38,8 @@
 .page .slot { position: relative; overflow: hidden; background: #e9eef2; display: grid; place-items: center; min-height: 0; }
 .page .photos { min-height: 0; overflow: hidden; grid-auto-rows: minmax(0, 1fr); }
 .page .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.page .slot img.cropped { inset: auto; max-width: none; object-fit: fill; }
+.page .slot img.cropped, .page .slot img.boxed { inset: auto; max-width: none; object-fit: fill; height: auto; }
+.page .slot img.boxed { transform-origin: 50% 50%; }
 .photos.lay-custom { display: block; }
 .photos.lay-custom .slot { position: absolute; }
 .page .slot.empty span { font-size: 6cqw; color: #a9b6c2; }
