@@ -192,12 +192,10 @@
       const box = src ? getBox(p, i) : null;
       let img = null;
       if (src && box) {
-        img = h('img', {
-          src, alt: '', class: 'boxed', draggable: 'false',
-          style: `left:${box.cx}%;top:${box.cy}%;width:${box.w}%;transform:translate(-50%,-50%) rotate(${box.r || 0}deg)`,
-        });
+        img = h('img', { src, alt: '', class: 'boxed', draggable: 'false', style: PhotoEditor.imgStyle(box, p.fx && p.fx[i]) });
       } else if (src) {
-        img = h('img', { src, alt: '', draggable: 'false', style: `object-position:${(p.pos && p.pos[i]) || '50% 50%'}` });
+        const flt = PhotoEditor.imgFilter(p.fx && p.fx[i]);
+        img = h('img', { src, alt: '', draggable: 'false', style: `object-position:${(p.pos && p.pos[i]) || '50% 50%'}` + (flt ? `;filter:${flt}` : '') });
       }
       const sl = custom ? p.slots[i] : null;
       const isSel = interactive && selected && selected.key === key && selected.i === i;
@@ -208,10 +206,10 @@
       if (interactive) {
         if (isSel) {
           ['nw', 'ne', 'sw', 'se', 'n', 's', 'e', 'w'].forEach(d => slot.append(h('div', { class: 'hdl hdl-' + d, 'data-h': d })));
-          slot.append(h('div', { class: 'hdl-move', 'data-h': 'move', title: '✥' }, '✥'));
+          if (src) slot.append(h('button', { class: 'hdl-edit', 'data-edit': '1', title: t('editPhoto') }, '✎ ' + t('editPhoto')));
         }
         slot.addEventListener('pointerdown', e => onSlotDown(e, key, i, slot));
-        slot.addEventListener('wheel', e => onSlotWheel(e, key, i, slot), { passive: false });
+        slot.addEventListener('dblclick', e => { if (p.photos[i]) { e.preventDefault(); openEditor(key, i); } });
       }
       wrap.append(slot);
     }
@@ -267,11 +265,11 @@
     p.box[i] = { cx: 50 + (W - 100) * (0.5 - pos[0] / 100), cy: 50 + (H - 100) * (0.5 - pos[1] / 100), w: W, r: 0 };
     return p.box[i];
   }
-  function applyBox(slotEl, b) {
+  function applyBox(slotEl, b, fx) {
     const img = slotEl.querySelector('img');
     if (!img) return;
     img.className = 'boxed';
-    img.style.cssText = `left:${b.cx}%;top:${b.cy}%;width:${b.w}%;transform:translate(-50%,-50%) rotate(${b.r || 0}deg)`;
+    img.style.cssText = PhotoEditor.imgStyle(b, fx);
   }
 
   // Fiksēta izkārtojuma rāmjus pārvērš brīvos (custom), saglabājot to pašreizējo novietojumu
@@ -306,13 +304,14 @@
       pickSlot(key, i);
       return;
     }
+    if (e.target.closest('[data-edit]')) { e.preventDefault(); e.stopPropagation(); return openEditor(key, i); }
     e.preventDefault();
     e.stopPropagation();
     const isSel = selected && selected.key === key && selected.i === i;
     if (!isSel) { select(key, i); return; }
 
     const wrap = slotEl.parentElement;
-    const mode = e.target.dataset.h || 'pan';
+    const mode = e.target.dataset.h || 'move';
     const sx = e.clientX, sy = e.clientY;
     let moved = false;
 
@@ -365,10 +364,10 @@
         b.cx = (abs.cx - s.x / 100 * wr.width) / fw * 100;
         b.cy = (abs.cy - s.y / 100 * wr.height) / fh * 100;
         b.w = abs.w / fw * 100;
-        applyBox(slotEl, b);
+        applyBox(slotEl, b, p.fx && p.fx[i]);
       }
     };
-    drag(move, () => commit());
+    drag(move, () => moved && commit());
   }
 
   function drag(move, end) {
@@ -382,17 +381,6 @@
   }
   function commit() { persist(); renderStage(); }
 
-  function onSlotWheel(e, key, i, slotEl) {
-    if (!selected || selected.key !== key || selected.i !== i || !page(key).photos[i]) return;
-    e.preventDefault();
-    const b = ensureBox(page(key), i, slotEl);
-    b.w = Math.max(10, Math.min(1000, b.w * (e.deltaY < 0 ? 1.06 : 1 / 1.06)));
-    applyBox(slotEl, b);
-    clearTimeout(onSlotWheel._t);
-    onSlotWheel._t = setTimeout(commit, 300);
-    syncPhotoTools();
-  }
-
   function selSlotEl() {
     return selected && $(`#stage .slot[data-slot="${selected.i}"]`);
   }
@@ -402,21 +390,40 @@
     const ok = selected && selected.key === current;
     tools.hidden = !ok;
     if (!ok) return;
-    const p = page(current);
-    const has = !!p.photos[selected.i];
+    const has = !!page(current).photos[selected.i];
     $$('#photo-tools .needs-photo').forEach(el => (el.disabled = !has));
-    const b = has ? getBox(p, selected.i) : null;
-    $('#pt-zoom').value = b ? Math.round(b.w) : 100;
-    $('#pt-rot').value = b ? Math.round(b.r || 0) : 0;
-    $('#pt-rot-val').textContent = (b ? Math.round(b.r || 0) : 0) + '°';
   }
 
-  function photoTool(action, val) {
+  function openEditor(key, i) {
+    const p = page(key);
+    if (!p.photos[i]) return;
+    if (!selected || selected.key !== key || selected.i !== i) select(key, i);
+    const slotEl = $(`#stage .slot[data-slot="${i}"]`);
+    if (!slotEl) return;
+    const img = slotEl.querySelector('img');
+    const go = () => {
+      const box = ensureBox(p, i, slotEl);
+      const { w, h: hh } = slotSize(slotEl);
+      PhotoEditor.open({
+        src: p.photos[i], box, fx: p.fx && p.fx[i], frameAR: w / hh, t,
+        onSave: (nb, nfx) => {
+          p.box[i] = nb;
+          p.fx = p.fx || [];
+          p.fx[i] = nfx;
+          changed();
+        },
+      });
+    };
+    if (img && !img.complete) img.addEventListener('load', go, { once: true }); else go();
+  }
+
+  function photoTool(action) {
     if (!selected) return;
     const p = page(current);
     const i = selected.i;
     const slotEl = selSlotEl();
     if (!slotEl) return;
+    if (action === 'edit') return openEditor(current, i);
     if (action === 'replace') return pickSlot(current, i);
     if (action === 'add') {
       toCustom(current, slotEl.parentElement);
@@ -427,41 +434,15 @@
     if (action === 'delframe') {
       toCustom(current, slotEl.parentElement);
       p.slots.splice(i, 1);
-      [p.photos, p.box, p.crops, p.pos].forEach(a => a && a.splice(i, 1));
+      [p.photos, p.box, p.crops, p.pos, p.fx].forEach(a => a && a.splice(i, 1));
       selected = null;
       return changed();
     }
     if (action === 'remove') {
       p.photos[i] = null;
-      if (p.box) p.box[i] = null;
-      if (p.crops) p.crops[i] = null;
+      [p.box, p.crops, p.fx].forEach(a => a && (a[i] = null));
       return changed();
     }
-    if (!p.photos[i]) return;
-    const b = ensureBox(p, i, slotEl);
-    const { w, h: hh } = slotSize(slotEl);
-    const img = slotEl.querySelector('img');
-    const imgAR = img.naturalWidth / img.naturalHeight;
-    // pagriezts par 90° attēls aizņem apgrieztas proporcijas
-    const rot90 = Math.round(((b.r || 0) % 180 + 180) % 180) === 90;
-    const ar = rot90 ? 1 / imgAR : imgAR;
-    const k = rot90 ? imgAR : 1; // platuma korekcija pagriezienam
-    if (action === 'zoom') b.w = Number(val);
-    if (action === 'rot') b.r = Number(val);
-    if (action === 'rotl') b.r = (((b.r || 0) - 90 + 540) % 360) - 180;
-    if (action === 'rotr') b.r = (((b.r || 0) + 90 + 540) % 360) - 180;
-    if (action === 'fill' || action === 'fit') {
-      const slotAR = w / hh;
-      const f = action === 'fill' ? Math.max(1, ar / slotAR) : Math.min(1, ar / slotAR);
-      b.w = 100 * f * k;
-      b.cx = 50; b.cy = 50;
-    }
-    if (action === 'center') { b.cx = 50; b.cy = 50; }
-    applyBox(slotEl, b);
-    $('#pt-rot-val').textContent = Math.round(b.r || 0) + '°';
-    if (action !== 'zoom' && action !== 'rot') { syncPhotoTools(); }
-    clearTimeout(photoTool._t);
-    photoTool._t = setTimeout(persist, 300);
   }
 
   function renderCover(interactive) {
@@ -923,6 +904,7 @@
       pg.photos[slotTarget.i] = await readImage(f);
       if (pg.crops) pg.crops[slotTarget.i] = null;
       if (pg.box) pg.box[slotTarget.i] = null;
+      if (pg.fx) pg.fx[slotTarget.i] = null;
       changed();
     });
 
@@ -947,20 +929,18 @@
     };
     // foto rīkjosla
     $$('#photo-tools [data-act]').forEach(b => b.addEventListener('click', () => photoTool(b.dataset.act)));
-    $('#pt-zoom').addEventListener('input', e => photoTool('zoom', e.target.value));
-    $('#pt-rot').addEventListener('input', e => photoTool('rot', e.target.value));
     $('#pt-close').addEventListener('click', () => select(null));
     stage.addEventListener('pointerdown', e => {
       if (selected && !e.target.closest('.slot, .split')) select(null);
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && selected) select(null);
+      if (e.key === 'Escape' && selected && !PhotoEditor.isOpen()) select(null);
     });
 
     $('#prev-page').addEventListener('click', () => step(-1));
     $('#next-page').addEventListener('click', () => step(1));
     document.addEventListener('keydown', e => {
-      if (e.target.matches('input, textarea, select')) return;
+      if (PhotoEditor.isOpen() || e.target.matches('input, textarea, select')) return;
       if (e.key === 'ArrowLeft') step(-1);
       if (e.key === 'ArrowRight') step(1);
     });

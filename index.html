@@ -7,8 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;800&family=Space+Grotesk:wght@300;500;700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css?v=5">
-  <link rel="stylesheet" href="css/templates.css?v=5">
+  <link rel="stylesheet" href="css/app.css?v=6">
+  <link rel="stylesheet" href="css/templates.css?v=6">
+  <link rel="stylesheet" href="css/photo-editor.css?v=6">
   <style id="page-size"></style>
 </head>
 <body>
@@ -130,16 +131,10 @@
       <button id="next-page" class="ghost">▶</button>
     </div>
     <div id="photo-tools" class="photo-tools" hidden>
-      <button data-act="rotl" class="ghost needs-photo" data-i18n-title="rotL">⟲</button>
-      <button data-act="rotr" class="ghost needs-photo" data-i18n-title="rotR">⟳</button>
-      <label class="pt-range"><span>🔍</span><input id="pt-zoom" class="needs-photo" type="range" min="10" max="500" step="1"></label>
-      <label class="pt-range"><span>↻</span><input id="pt-rot" class="needs-photo" type="range" min="-180" max="180" step="1"><b id="pt-rot-val">0°</b></label>
-      <button data-act="fill" class="ghost needs-photo" data-i18n="fill">Aizpildīt</button>
-      <button data-act="fit" class="ghost needs-photo" data-i18n="fit">Ietilpināt</button>
-      <button data-act="center" class="ghost needs-photo" data-i18n="center">Centrēt</button>
-      <span class="sep"></span>
+      <button data-act="edit" class="primary needs-photo">✎ <span data-i18n="editPhoto">Rediģēt foto</span></button>
       <button data-act="replace" class="ghost" data-i18n="replace">Nomainīt</button>
       <button data-act="remove" class="ghost needs-photo" data-i18n="removePhoto">Noņemt foto</button>
+      <span class="sep"></span>
       <button data-act="add" class="ghost" data-i18n="addFrame">+ Rāmis</button>
       <button data-act="delframe" class="ghost" data-i18n="delFrame">Dzēst rāmi</button>
       <button id="pt-close" class="ghost">✕</button>
@@ -159,8 +154,9 @@
 <input id="slot-input" type="file" accept="image/*" hidden>
 <div id="toast" class="toast" hidden></div>
 
-<script src="js/holidays.js?v=5"></script>
-<script src="js/i18n.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/holidays.js?v=6"></script>
+<script src="js/i18n.js?v=6"></script>
+<script src="js/photo-editor.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

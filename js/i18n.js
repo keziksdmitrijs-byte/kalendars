@@ -42,9 +42,11 @@
       dayOff: 'brīvdiena', memorial: 'atceres diena', confirmDel: 'Dzēst šo datumu?',
       none: 'Bez foto', resetAll: 'Atiestatīt projektu',
       photosHint: 'Foto tiek pievienoti aktīvajai lapai.',
-      photosHow: '<li><b>Klikšķis</b> uz foto – izvēlēties</li><li><b>Vilkt foto</b> – pārvietot attēlu rāmī</li><li><b>Ritenītis</b> vai 🔍 – mainīt izmēru</li><li><b>Stūri un malas</b> – mainīt rāmja izmēru (apgriezt)</li><li><b>✥</b> – pārvietot rāmi</li><li><b>↻ / ⟲ ⟳</b> – pagriezt</li><li><b>⇕</b> starp foto un kalendāru – laukumu izmērs</li>',
       layoutAll: 'Izkārtojumu un foto augstumu – visiem mēnešiem',
       fill: 'Aizpildīt', fit: 'Ietilpināt', center: 'Centrēt', replace: 'Nomainīt', removePhoto: 'Noņemt foto',
+      editPhoto: 'Rediģēt foto', peTip: 'Velc foto, lai pārvietotu · ritenītis – mērogs', peCrop: 'Apgriešana', peZoom: 'Mērogs',
+      peRotate: 'Pagrieziens', peFlip: 'Spogulis', peColors: 'Krāsas', peBright: 'Spilgtums', peContrast: 'Kontrasts', peSat: 'Piesātinājums',
+      peBW: 'Melnbalts', peVivid: 'Spilgtas krāsas', peResetFx: 'Bez efektiem', peResetAll: 'Atcelt visas izmaiņas', cancel: 'Atcelt', done: 'Gatavs',
       addFrame: '+ Rāmis', delFrame: 'Dzēst rāmi', rotL: 'Pagriezt pa kreisi', rotR: 'Pagriezt pa labi',
     },
     ru: {
@@ -71,6 +73,10 @@
       photosHow: '<li><b>Клик</b> по фото — выбрать</li><li><b>Тянуть фото</b> — двигать снимок в рамке</li><li><b>Колесо</b> или 🔍 — размер снимка</li><li><b>Углы и края</b> — размер рамки (обрезка)</li><li><b>✥</b> — передвинуть рамку</li><li><b>↻ / ⟲ ⟳</b> — повернуть</li><li><b>⇕</b> между фото и календарём — размер областей</li>',
       layoutAll: 'Макет и высоту фото — для всех месяцев',
       fill: 'Заполнить', fit: 'Вписать', center: 'По центру', replace: 'Заменить', removePhoto: 'Убрать фото',
+      editPhoto: 'Редактировать фото', peTip: 'Тяни фото, чтобы сдвинуть · колесо — масштаб', peCrop: 'Кадрирование', peZoom: 'Масштаб',
+      peRotate: 'Поворот', peFlip: 'Отразить', peColors: 'Цвет', peBright: 'Яркость', peContrast: 'Контрастность', peSat: 'Насыщенность',
+      peBW: 'Ч/Б', peVivid: 'Сочные цвета', peResetFx: 'Без эффектов', peResetAll: 'Отменить все изменения', cancel: 'Отмена', done: 'Готово',
+      photosHow: '<li><b>Клик</b> по фото — выбрать</li><li><b>Двойной клик</b> или <b>✎</b> — окно редактора (кадрирование, масштаб, поворот, яркость, контрастность, насыщенность)</li><li><b>Тянуть выбранное фото</b> — передвинуть рамку</li><li><b>Углы и края</b> — размер рамки</li><li><b>⇕</b> между фото и календарём — размер областей</li>',
       addFrame: '+ Рамка', delFrame: 'Удалить рамку', rotL: 'Повернуть влево', rotR: 'Повернуть вправо',
     },
   };

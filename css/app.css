@@ -127,14 +127,14 @@ input[type=color] { width: 100%; height: 36px; padding: 2px; border: 1px solid #
 /* Foto rediģēšana */
 .stage .slot { touch-action: none; }
 .stage .slot img { user-select: none; -webkit-user-drag: none; }
-.stage .slot.sel { outline: 3px solid var(--ui-blue); outline-offset: -3px; z-index: 5; cursor: grab; }
+.stage .slot.sel { outline: 3px solid var(--ui-blue); outline-offset: -3px; z-index: 5; cursor: move; }
 .stage .slot.sel:active { cursor: grabbing; }
 .stage .hdl { position: absolute; width: 12px; height: 12px; background: #fff; border: 2px solid var(--ui-blue); border-radius: 50%; z-index: 6; }
 .hdl-nw { left: 1px; top: 1px; cursor: nwse-resize; } .hdl-se { right: 1px; bottom: 1px; cursor: nwse-resize; }
 .hdl-ne { right: 1px; top: 1px; cursor: nesw-resize; } .hdl-sw { left: 1px; bottom: 1px; cursor: nesw-resize; }
 .hdl-n { left: calc(50% - 6px); top: 1px; cursor: ns-resize; } .hdl-s { left: calc(50% - 6px); bottom: 1px; cursor: ns-resize; }
 .hdl-e { top: calc(50% - 6px); right: 1px; cursor: ew-resize; } .hdl-w { top: calc(50% - 6px); left: 1px; cursor: ew-resize; }
-.stage .hdl-move { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 30px; height: 30px; border-radius: 50%; background: var(--ui-blue); color: #fff; display: grid; place-items: center; font-size: 16px; cursor: move; z-index: 6; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.stage .hdl-edit { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); padding: 6px 12px; border-radius: 16px; background: var(--ui-blue); color: #fff; font: 600 12px Inter, sans-serif; white-space: nowrap; cursor: pointer; z-index: 6; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .split { position: relative; height: 0; margin: -.8cqw 0; z-index: 4; }
 .split span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 36px; height: 18px; border-radius: 9px; background: var(--ui-blue); color: #fff; font-size: 12px; display: grid; place-items: center; cursor: ns-resize; opacity: .35; transition: opacity .15s; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
 .split::before { content: ''; position: absolute; left: 0; right: 0; top: -4px; height: 8px; cursor: ns-resize; }
