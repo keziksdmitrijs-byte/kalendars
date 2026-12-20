@@ -240,7 +240,7 @@
       const date = new Date(y, m, 1 - offset + c);
       const inMonth = date.getMonth() === m;
       const wd = date.getDay();
-      const cell = h('div', { class: 'cell' });
+      const cell = h('div', { class: 'cell c' + (c % 7) });
       if (!inMonth) {
         cell.classList.add('adj');
         if (state.adjacent) cell.append(h('div', { class: 'num' }, String(date.getDate())));
@@ -261,7 +261,8 @@
       if (decoEv) cell.append(h('div', { class: 'dec', html: SVG[decoEv.decor](decoEv.color) }));
       else if (off && H.style === 'badge') cell.append(h('div', { class: 'dec', html: SVG.circle(state.accent) }));
 
-      cell.append(h('div', { class: 'num' }, String(d)));
+      const head = h('div', { class: 'chead' }, h('div', { class: 'num' }, String(d)));
+      cell.append(head);
 
       const icons = [];
       if (off || mem) {
@@ -271,7 +272,7 @@
         });
       }
       ev.forEach(e => e.sticker && icons.push(`<span>${e.sticker}</span>`));
-      if (icons.length) cell.append(h('div', { class: 'ico', html: icons.join('') }));
+      if (icons.length) head.append(h('div', { class: 'ico', html: icons.join('') }));
 
       const labels = [];
       if (H.names) hol.forEach(x => labels.push(h('div', { class: 'hl' + (x.dayOff ? '' : ' m') }, shortName(x.names[L]))));
