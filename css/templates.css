@@ -36,8 +36,9 @@
 .photos.lay-5 .slot:nth-child(4) { grid-column: 1 / 2; }
 .photos.lay-5 .slot:nth-child(5) { grid-column: 2 / 4; }
 .page .slot { position: relative; overflow: hidden; background: #e9eef2; display: grid; place-items: center; min-height: 0; }
-.page .slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.page .slot img.cropped { position: absolute; max-width: none; object-fit: fill; }
+.page .photos { min-height: 0; overflow: hidden; grid-auto-rows: minmax(0, 1fr); }
+.page .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.page .slot img.cropped { inset: auto; max-width: none; object-fit: fill; }
 .photos.lay-custom { display: block; }
 .photos.lay-custom .slot { position: absolute; }
 .page .slot.empty span { font-size: 6cqw; color: #a9b6c2; }
