@@ -160,13 +160,30 @@
   /* ---------- Lapu renderēšana ---------- */
   function renderPhotos(key, interactive) {
     const p = page(key);
-    const n = LAYOUT_SLOTS[p.layout] || 0;
+    const custom = p.layout === 'custom' && Array.isArray(p.slots);
+    const n = custom ? p.slots.length : (LAYOUT_SLOTS[p.layout] || 0);
     if (!n) return null;
     const wrap = h('div', { class: `photos lay-${p.layout}` });
+    // brīvajam izkārtojumam foto laukuma augstums pēc oriģinālās proporcijas
+    if (custom && p.ratio) wrap.style.flex = `0 0 ${Math.min(key === 'cover' ? 110 : 80, 91 * p.ratio).toFixed(2)}cqw`;
     for (let i = 0; i < n; i++) {
       const src = p.photos[i];
-      const slot = h('div', { class: 'slot' + (src ? '' : ' empty'), 'data-slot': i },
-        src ? h('img', { src, alt: '', style: `object-position:${(p.pos && p.pos[i]) || '50% 50%'}` }) : h('span', {}, '＋'));
+      const crop = p.crops && p.crops[i];
+      let img = null;
+      if (src && crop) {
+        // brīvs izgriezums: crop = redzamā daļa % no attēla (x, y, w, h)
+        img = h('img', {
+          src, alt: '', class: 'cropped',
+          style: `width:${10000 / crop.w}%;height:${10000 / crop.h}%;left:${-crop.x / crop.w * 100}%;top:${-crop.y / crop.h * 100}%`,
+        });
+      } else if (src) {
+        img = h('img', { src, alt: '', style: `object-position:${(p.pos && p.pos[i]) || '50% 50%'}` });
+      }
+      const s = custom ? p.slots[i] : null;
+      const slot = h('div', {
+        class: 'slot' + (src ? '' : ' empty'), 'data-slot': i,
+        style: s ? `left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%` : null,
+      }, img || h('span', {}, '＋'));
       if (interactive) slot.addEventListener('click', () => pickSlot(key, i));
       wrap.append(slot);
     }
@@ -372,6 +389,7 @@
   function nudge(i, dir) {
     const p = page(current);
     p.pos = p.pos || [];
+    if (p.crops && p.crops[i]) p.crops[i] = null;
     let [x, y] = (p.pos[i] || '50% 50%').split(' ').map(parseFloat);
     if (dir === 0) x -= 10; if (dir === 3) x += 10; if (dir === 1) y -= 10; if (dir === 2) y += 10;
     x = Math.min(100, Math.max(0, x)); y = Math.min(100, Math.max(0, y));
@@ -547,7 +565,7 @@
     const p = page(current);
     for (const f of files) {
       const data = await readImage(f);
-      const n = LAYOUT_SLOTS[p.layout] || 0;
+      const n = p.layout === 'custom' && p.slots ? p.slots.length : (LAYOUT_SLOTS[p.layout] || 0);
       let idx = p.photos.findIndex((x, i) => !x && i < n);
       if (idx < 0) idx = p.photos.length < n ? p.photos.length : -1;
       if (idx < 0) { p.photos.push(data); continue; }
@@ -621,7 +639,9 @@
     $('#slot-input').addEventListener('change', async e => {
       const f = e.target.files[0];
       if (!f || !slotTarget) return;
-      page(slotTarget.key).photos[slotTarget.i] = await readImage(f);
+      const pg = page(slotTarget.key);
+      pg.photos[slotTarget.i] = await readImage(f);
+      if (pg.crops) pg.crops[slotTarget.i] = null;
       changed();
     });
 
