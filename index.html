@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalendāru konstruktors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;800&family=Space+Grotesk:wght@300;500;700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/templates.css">
+  <style id="page-size"></style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="logo">▦</span><div><b>KALENDĀRS</b><small data-i18n="designer">konstruktors</small></div></div>
+    <div class="top-actions">
+      <button id="btn-preview" class="ghost">👁 <span data-i18n="previewAll">Visas lapas</span></button>
+      <button id="btn-save" class="ghost">💾 <span data-i18n="saveFile">Saglabāt failu</span></button>
+      <label class="ghost btn">📂 <span data-i18n="openFile">Atvērt failu</span><input id="file-open" type="file" accept=".json,application/json" hidden></label>
+      <button id="btn-print" class="primary">🖨 <span data-i18n="print">Drukāt / PDF</span></button>
+      <select id="ui-lang" title="UI">
+        <option value="lv">LV</option>
+        <option value="ru">RU</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="settings" class="active">⚙<span data-i18n="tabSettings">Iestatījumi</span></button>
+    <button data-tab="templates">▦<span data-i18n="tabTemplates">Šabloni</span></button>
+    <button data-tab="photos">📷<span data-i18n="tabPhotos">Foto</span></button>
+    <button data-tab="dates">📅<span data-i18n="tabDates">Datumi</span></button>
+    <button data-tab="holidays">🇱🇻<span data-i18n="tabHolidays">Svētki</span></button>
+  </nav>
+
+  <aside class="panel">
+    <!-- IESTATĪJUMI -->
+    <section data-panel="settings" class="active">
+      <h3 data-i18n="tabSettings">Iestatījumi</h3>
+      <label><span data-i18n="title">Virsraksts uz vāka</span><input id="s-title" type="text"></label>
+      <div class="row">
+        <label><span data-i18n="year">Gads</span><input id="s-year" type="number" min="1900" max="2200"></label>
+        <label><span data-i18n="startMonth">Sākuma mēnesis</span><select id="s-start"></select></label>
+      </div>
+      <div class="row">
+        <label><span data-i18n="calLang">Kalendāra valoda</span>
+          <select id="s-lang"><option value="lv">Latviešu</option><option value="ru">Русский</option><option value="en">English</option></select></label>
+        <label><span data-i18n="weekStart">Nedēļa sākas</span>
+          <select id="s-week"><option value="1" data-i18n="monday">pirmdienā</option><option value="0" data-i18n="sunday">svētdienā</option></select></label>
+      </div>
+      <div class="row">
+        <label><span data-i18n="format">Formāts</span>
+          <select id="s-format"><option value="A3">A3 (29.7×42)</option><option value="A4">A4 (21×29.7)</option></select></label>
+        <label><span data-i18n="accent">Svētku krāsa</span><input id="s-accent" type="color"></label>
+      </div>
+      <label class="check"><input id="s-weekend" type="checkbox"> <span data-i18n="weekendRed">Brīvdienas (S, Sv) svētku krāsā</span></label>
+      <label class="check"><input id="s-adjacent" type="checkbox"> <span data-i18n="adjacent">Rādīt blakus mēnešu dienas</span></label>
+      <label class="check"><input id="s-footer" type="checkbox"> <span data-i18n="footer">Lapas apakšā – mēneša datumu saraksts</span></label>
+      <hr>
+      <h4 data-i18n="pageText">Lapas teksts</h4>
+      <p class="hint" data-i18n="pageTextHint">Teksts aktīvajai lapai (piem., citāts vai moto).</p>
+      <input id="s-pagetext" type="text">
+    </section>
+
+    <!-- ŠABLONI -->
+    <section data-panel="templates">
+      <h3 data-i18n="tabTemplates">Šabloni</h3>
+      <div id="tpl-list" class="tpl-list"></div>
+    </section>
+
+    <!-- FOTO -->
+    <section data-panel="photos">
+      <h3 data-i18n="tabPhotos">Foto</h3>
+      <p class="hint" data-i18n="photosHint">Foto tiek pievienoti aktīvajai lapai. Klikšķis uz foto lapā – nomainīt.</p>
+      <h4 data-i18n="layout">Izkārtojums</h4>
+      <div id="layout-list" class="layout-list"></div>
+      <label class="btn primary block">➕ <span data-i18n="addPhotos">Pievienot foto</span><input id="photo-input" type="file" accept="image/*" multiple hidden></label>
+      <div id="photo-thumbs" class="thumbs"></div>
+      <label class="check"><input id="apply-layout-all" type="checkbox"> <span data-i18n="layoutAll">Izkārtojumu piemērot visiem mēnešiem</span></label>
+    </section>
+
+    <!-- DATUMI -->
+    <section data-panel="dates">
+      <h3 data-i18n="myDates">Savi svētku datumi</h3>
+      <p class="hint" data-i18n="datesHint">Dzimšanas dienas, vārda dienas, jubilejas… Klikšķis uz dienas lapā arī atver šo formu.</p>
+      <form id="event-form" class="card">
+        <input type="hidden" id="e-id">
+        <div class="row">
+          <label><span data-i18n="date">Datums</span><input id="e-date" type="date" required></label>
+          <label><span data-i18n="color">Krāsa</span><input id="e-color" type="color" value="#e8577a"></label>
+        </div>
+        <label><span data-i18n="caption">Paraksts</span><input id="e-label" type="text" maxlength="40" required></label>
+        <span class="lbl" data-i18n="decor">Dekors</span>
+        <div id="decor-list" class="decor-list"></div>
+        <span class="lbl" data-i18n="sticker">Uzlīme</span>
+        <div id="sticker-list" class="sticker-list"></div>
+        <label class="check"><input id="e-yearly" type="checkbox" checked> <span data-i18n="yearly">Atkārtot katru gadu</span></label>
+        <div class="row">
+          <button type="submit" class="primary" data-i18n="saveDate">Saglabāt datumu</button>
+          <button type="button" id="e-cancel" class="ghost" data-i18n="clear">Notīrīt</button>
+        </div>
+      </form>
+      <div id="event-list" class="list"></div>
+    </section>
+
+    <!-- SVĒTKI -->
+    <section data-panel="holidays">
+      <h3 data-i18n="lvHolidays">Latvijas svētku dienas</h3>
+      <label class="check"><input id="h-show" type="checkbox"> <span data-i18n="showHolidays">Rādīt oficiālās svētku dienas</span></label>
+      <label class="check"><input id="h-memorial" type="checkbox"> <span data-i18n="showMemorial">Rādīt atceres un atzīmējamās dienas</span></label>
+      <label class="check"><input id="h-names" type="checkbox"> <span data-i18n="showNames">Rakstīt svētku nosaukumu dienas šūnā</span></label>
+      <span class="lbl" data-i18n="holidayStyle">Svētku dizains</span>
+      <div id="hstyle-list" class="hstyle-list"></div>
+      <div class="row">
+        <label><span data-i18n="memorialColor">Atceres dienu krāsa</span><input id="h-memcolor" type="color"></label>
+        <label class="check"><input id="h-flag" type="checkbox"> <span data-i18n="flagNational">Karogs valsts svētkos</span></label>
+      </div>
+      <p class="hint" data-i18n="holidaysHint">Noņem ķeksīti, lai paslēptu konkrētu dienu.</p>
+      <div id="holiday-list" class="list"></div>
+    </section>
+  </aside>
+
+  <main class="stage-wrap">
+    <div class="stage-tools">
+      <button id="prev-page" class="ghost">◀</button>
+      <span id="page-name"></span>
+      <button id="next-page" class="ghost">▶</button>
+    </div>
+    <div id="stage" class="stage"></div>
+  </main>
+
+  <aside class="pages" id="page-list"></aside>
+</div>
+
+<div id="overview" class="overview" hidden>
+  <div class="overview-bar"><b data-i18n="previewAll">Visas lapas</b><button id="close-overview" class="ghost">✕</button></div>
+  <div id="overview-grid" class="overview-grid"></div>
+</div>
+
+<div id="print-root"></div>
+<input id="slot-input" type="file" accept="image/*" hidden>
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/holidays.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

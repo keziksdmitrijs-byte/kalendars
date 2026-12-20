@@ -1,0 +1,162 @@
+/* ============ Kalendāra lapa ============
+   Visi izmēri cqw vienībās – lapa izskatās vienādi gan priekšskatījumā, gan drukā. */
+.page, .tpl-mini {
+  --bg: #fff; --ink: #1d1d1f; --muted: #9a9a9f; --line: #1d1d1f; --cell-line: #d8d8dc;
+  --title-font: Inter, sans-serif; --body-font: Inter, sans-serif; --title-ink: var(--ink);
+  --mem: #6b7280;
+}
+.page {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 297 / 420;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body-font);
+  display: flex; flex-direction: column;
+  padding: 4.5cqw 4.5cqw 3.5cqw;
+  overflow: hidden;
+}
+.page.month { gap: 1.6cqw; }
+
+/* Foto */
+.page .photos { display: grid; gap: 1.2cqw; flex: 0 0 68cqw; position: relative; z-index: 1; }
+.page.cover .photos { flex: 0 0 96cqw; }
+.photos.lay-1 { grid-template: 1fr / 1fr; }
+.photos.lay-2h { grid-template: 1fr / 1fr 1fr; }
+.photos.lay-2v { grid-template: 1fr 1fr / 1fr; }
+.photos.lay-3 { grid-template: 1fr 1fr / 1fr 1.25fr; }
+.photos.lay-3 .slot:nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+.photos.lay-3 .slot:nth-child(1) { grid-column: 1; grid-row: 1; }
+.photos.lay-3 .slot:nth-child(2) { grid-column: 1; grid-row: 2; }
+.photos.lay-3l { grid-template: 1.4fr 1fr / 1fr 1fr; }
+.photos.lay-3l .slot:nth-child(1) { grid-column: 1 / 3; }
+.photos.lay-4 { grid-template: 1fr 1fr / 1fr 1fr; }
+.photos.lay-5 { grid-template: 1fr 1fr 1fr / 1fr 1fr 1fr; }
+.photos.lay-5 .slot:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; }
+.photos.lay-5 .slot:nth-child(4) { grid-column: 1 / 2; }
+.photos.lay-5 .slot:nth-child(5) { grid-column: 2 / 4; }
+.page .slot { position: relative; overflow: hidden; background: #e9eef2; display: grid; place-items: center; min-height: 0; }
+.page .slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page .slot.empty span { font-size: 6cqw; color: #a9b6c2; }
+
+/* Mēneša virsraksts */
+.mhead { display: flex; align-items: baseline; gap: 2cqw; border-bottom: .35cqw solid var(--line); padding-bottom: .8cqw; position: relative; z-index: 1; }
+.mhead h2 { margin: 0; font: 800 6.4cqw/1 var(--title-font); text-transform: uppercase; letter-spacing: .02em; color: var(--title-ink); }
+.mhead .page-text { flex: 1; text-align: center; font-size: 2cqw; font-style: italic; color: var(--muted); }
+.mhead .myear { font: 300 3.4cqw/1 var(--title-font); color: var(--muted); }
+
+/* Režģis */
+.grid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto repeat(var(--rows, 5), 1fr); position: relative; z-index: 1; min-height: 0; }
+.grid .wd { font-size: 1.45cqw; color: var(--muted); padding: .3cqw .5cqw .6cqw; text-transform: lowercase; }
+.grid .wd.we { color: var(--accent); }
+.cell { position: relative; border-top: .14cqw solid var(--cell-line); padding: .6cqw .5cqw; min-height: 0; overflow: hidden; }
+.cell .num { position: relative; z-index: 2; font: 600 4.4cqw/1 var(--title-font); }
+.cell.adj .num { color: var(--muted); opacity: .45; font-weight: 300; }
+.cell.we .num, .cell.hol .num { color: var(--accent); }
+.cell.mem .num { color: var(--mem); }
+.cell .dec { position: absolute; z-index: 1; left: -.3cqw; top: -.6cqw; width: 8.5cqw; height: 8.5cqw; pointer-events: none; }
+.cell .dec svg { width: 100%; height: 100%; }
+.cell .ico { position: absolute; z-index: 2; top: .6cqw; right: .5cqw; font-size: 2.2cqw; line-height: 1; display: flex; gap: .3cqw; align-items: center; }
+.cell .ico .flag { width: 3.6cqw; height: auto; box-shadow: 0 0 0 .1cqw rgba(0,0,0,.15); }
+.cell .lbls { position: relative; z-index: 2; margin-top: .5cqw; font-size: 1.3cqw; line-height: 1.15; }
+.cell .lbls .hl { color: var(--accent); font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cell .lbls .hl.m { color: var(--mem); font-weight: 400; }
+.cell .lbls .el { font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cell .ribbon { position: absolute; left: 0; right: 0; bottom: 0; height: 1cqw; background: linear-gradient(var(--accent) 0 40%, #fff 40% 60%, var(--accent) 60%); }
+
+/* Svētku dizaina varianti */
+.hs-color .cell .ico span { display: none; }
+.hs-badge .cell.hol .num { color: #fff; }
+.hs-badge .cell.hol .dec { left: -.2cqw; top: -.2cqw; width: 6.2cqw; height: 6.2cqw; }
+
+/* Apakšējās piezīmes */
+.foot { font-size: 1.25cqw; color: var(--muted); display: flex; flex-wrap: wrap; gap: .3cqw 1.6cqw; border-top: .14cqw solid var(--cell-line); padding-top: .8cqw; position: relative; z-index: 1; }
+.foot .off { color: var(--accent); }
+
+/* Vāks */
+.cover { gap: 3cqw; }
+.cover .page-text { text-align: center; font-size: 2.4cqw; font-style: italic; color: var(--muted); border: .1cqw solid var(--cell-line); padding: 1cqw; position: relative; z-index: 1; }
+.cover-title { margin-top: auto; display: flex; align-items: baseline; gap: 3cqw; position: relative; z-index: 1; }
+.cover-year { font: 800 13cqw/1 var(--title-font); color: var(--accent); }
+.cover-name { font: 600 5cqw/1.1 var(--title-font); color: var(--title-ink); }
+
+.tpl-deco { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 0; }
+
+/* ---------- CLASSIC ---------- */
+.tpl-classic { --line: #1d1d1f; }
+
+/* ---------- LATVIJA ---------- */
+.tpl-latvia {
+  --bg: #fbf8f3; --ink: #2a1a1b; --muted: #8b6f70; --line: #9e3039; --cell-line: #e2d3cf;
+  --title-font: 'Cormorant Garamond', serif; --title-ink: #9e3039;
+  padding-top: 7cqw; padding-bottom: 7cqw;
+}
+.tpl-latvia .tpl-deco { height: 3.2cqw; background:
+    /* Lielvārdes jostas motīvs: rombi un trijstūri */
+    linear-gradient(135deg, transparent 37%, #9e3039 37% 50%, transparent 50%) 0 0 / 3.2cqw 3.2cqw,
+    linear-gradient(45deg, transparent 37%, #9e3039 37% 50%, transparent 50%) 0 0 / 3.2cqw 3.2cqw,
+    linear-gradient(225deg, transparent 37%, #9e3039 37% 50%, transparent 50%) 0 0 / 3.2cqw 3.2cqw,
+    linear-gradient(315deg, transparent 37%, #9e3039 37% 50%, transparent 50%) 0 0 / 3.2cqw 3.2cqw,
+    #fbf8f3;
+  border-top: .9cqw solid #9e3039; border-bottom: .9cqw solid #9e3039; box-sizing: content-box; }
+.tpl-latvia .tpl-deco.top { top: 1.2cqw; }
+.tpl-latvia .tpl-deco.bottom { bottom: 1.2cqw; }
+.tpl-latvia .mhead h2 { font-weight: 700; font-size: 7.4cqw; letter-spacing: .06em; }
+.tpl-latvia .slot { border: .5cqw solid #fff; box-shadow: 0 .3cqw 1cqw rgba(80,20,20,.18); }
+
+/* ---------- ZIEMA ---------- */
+.tpl-winter {
+  --bg: #eef4fb; --ink: #17324f; --muted: #6f8aa6; --line: #1f5fa8; --cell-line: #cddbea;
+  --title-font: 'Playfair Display', serif; --title-ink: #1f5fa8;
+}
+.tpl-winter .tpl-deco.top { top: 0; height: 100%; opacity: .55; background:
+  radial-gradient(circle, #fff 0 .35cqw, transparent .4cqw) 0 0 / 7cqw 7cqw,
+  radial-gradient(circle, #fff 0 .25cqw, transparent .3cqw) 3.5cqw 3.5cqw / 7cqw 7cqw; }
+.tpl-winter .slot { border-radius: 2cqw; }
+.tpl-winter .cell { border-top-style: dashed; }
+
+/* ---------- BOTĀNIKA ---------- */
+.tpl-botanic {
+  --bg: #f4f1ea; --ink: #2f3b2a; --muted: #8a9481; --line: #5b7f4a; --cell-line: #dcdccd;
+  --title-font: 'Cormorant Garamond', serif; --title-ink: #3f5a33;
+}
+.tpl-botanic .mhead { border-bottom-width: .15cqw; justify-content: center; flex-direction: column; align-items: center; gap: .4cqw; }
+.tpl-botanic .mhead h2 { font-weight: 500; font-style: italic; text-transform: none; font-size: 8cqw; }
+.tpl-botanic .mhead .myear { order: -1; letter-spacing: .5em; font-size: 2cqw; }
+.tpl-botanic .slot { border-radius: 50cqw 50cqw 1cqw 1cqw; }
+.tpl-botanic .photos.lay-1 .slot, .tpl-botanic.cover .slot { border-radius: 1cqw; }
+.tpl-botanic .cell { border: 0; }
+
+/* ---------- MINIMAL ---------- */
+.tpl-minimal { --ink: #111; --muted: #9b9b9b; --line: transparent; --cell-line: transparent; --title-font: 'Space Grotesk', sans-serif; --body-font: 'Space Grotesk', sans-serif; }
+.tpl-minimal .mhead h2 { font-weight: 300; font-size: 9cqw; text-transform: lowercase; }
+.tpl-minimal .cell .num { font-weight: 300; font-size: 4cqw; }
+.tpl-minimal .grid .wd { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 1.2cqw; }
+.tpl-minimal .photos { gap: 0; }
+
+/* ---------- BĒRNU ---------- */
+.tpl-kids {
+  --bg: #fffaf0; --ink: #3b3355; --muted: #a49cbf; --line: transparent; --cell-line: transparent;
+  --title-font: Nunito, sans-serif; --body-font: Nunito, sans-serif; --title-ink: #ff6b6b;
+}
+.tpl-kids .grid { gap: .7cqw; }
+.tpl-kids .cell { border-radius: 1.6cqw; background: #fff; box-shadow: 0 .25cqw 0 rgba(60,50,90,.08); }
+.tpl-kids .cell:nth-child(7n+1) { background: #e8f6ff; }
+.tpl-kids .cell:nth-child(7n+3) { background: #fff1d6; }
+.tpl-kids .cell:nth-child(7n+5) { background: #eafbe7; }
+.tpl-kids .cell.adj { background: transparent; box-shadow: none; }
+.tpl-kids .slot { border-radius: 3cqw; border: .8cqw solid #fff; box-shadow: 0 .5cqw 0 rgba(60,50,90,.1); }
+.tpl-kids .mhead h2 { font-size: 8cqw; text-transform: none; }
+.tpl-kids .tpl-deco.top { top: 0; height: 100%; background:
+  radial-gradient(circle at 8% 4%, #ffd93d 0 3cqw, transparent 3.1cqw),
+  radial-gradient(circle at 95% 50%, #6bcBef55 0 6cqw, transparent 6.1cqw),
+  radial-gradient(circle at 4% 96%, #ff6b6b33 0 7cqw, transparent 7.1cqw); }
+
+/* ---------- NAKTS ---------- */
+.tpl-night {
+  --bg: #1b1d22; --ink: #eceae4; --muted: #7d7f86; --line: #e2b553; --cell-line: #34373e;
+  --title-font: 'Playfair Display', serif; --title-ink: #e2b553;
+}
+.tpl-night .slot { background: #2a2d34; }
+.tpl-night .slot.empty span { color: #555; }
+.tpl-night .cell .ico .flag { box-shadow: 0 0 0 .15cqw #fff; }
