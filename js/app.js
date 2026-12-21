@@ -986,7 +986,7 @@
   async function init() {
     let stored = null;
     try { stored = localStorage.getItem('kalendars-ui'); } catch (e) { /* */ }
-    uiLang = stored || ((navigator.language || '').startsWith('ru') ? 'ru' : 'lv');
+    uiLang = stored || 'lv'; // Latvian by default, whatever the browser language
     $('#ui-lang').value = uiLang;
     await DB.open();
     const saved = await DB.get('project');
